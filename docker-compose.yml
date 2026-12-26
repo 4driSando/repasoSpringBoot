@@ -1,0 +1,14 @@
+services:
+  db:
+    image: postgres:17
+    container_name: tickets-db
+    environment:
+      POSTGRES_PASSWORD: dev   # solo para desarrollo local
+      POSTGRES_DB: tickets     # se crea en el primer arranque
+    ports:
+      - "5432:5432"            # tu PC : contenedor
+    volumes:
+      - datos:/var/lib/postgresql/data
+
+volumes:
+  datos:
