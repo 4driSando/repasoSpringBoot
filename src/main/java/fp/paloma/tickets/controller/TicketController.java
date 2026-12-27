@@ -1,5 +1,6 @@
 package fp.paloma.tickets.controller;
 
+import fp.paloma.tickets.model.Estado;
 import fp.paloma.tickets.model.Ticket;
 import fp.paloma.tickets.service.TicketService;
 import jakarta.validation.Valid;
@@ -42,5 +43,9 @@ public class TicketController {
     @PutMapping("/{id}")
     public Ticket editar(@PathVariable Long id, @RequestBody @Valid Ticket datos) {
         return ticketService.editar(id, datos);
+    }
+
+    public List<Ticket> listar(@RequestParam(required = false) Estado estado) {
+        return ticketService.listar(estado);
     }
 }

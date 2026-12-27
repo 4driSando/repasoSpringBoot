@@ -1,5 +1,6 @@
 package fp.paloma.tickets.service;
 
+import fp.paloma.tickets.model.Estado;
 import fp.paloma.tickets.model.Ticket;
 import fp.paloma.tickets.repository.TicketRepository;
 import org.springframework.http.HttpStatus;
@@ -40,6 +41,17 @@ public class TicketService {
         ticket.setDescripcion(datos.getDescripcion());
         ticket.setEstado(datos.getEstado());
         return repository.save(ticket);
+    }
+
+    public List<Ticket> listar(Estado estado) {
+        List<Ticket> lista;
+        if (estado == null){
+            lista = repository.findAll();
+        } else {
+            lista = repository.findbyEstado(estado);
+        }
+
+        return lista;
     }
 
 }
