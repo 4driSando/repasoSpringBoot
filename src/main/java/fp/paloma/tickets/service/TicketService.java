@@ -5,7 +5,6 @@ import fp.paloma.tickets.model.Ticket;
 import fp.paloma.tickets.repository.TicketRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
@@ -23,7 +22,7 @@ public class TicketService {
         return repository.save(ticket);
     }
 
-    public Ticket buscar(@PathVariable Long id) {
+    public Ticket buscar(Long id) {
         return repository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
     }
 
