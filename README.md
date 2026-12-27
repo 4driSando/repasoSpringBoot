@@ -1,7 +1,7 @@
 # API de tickets
 
 API REST para gestionar incidencias: crear, consultar, filtrar, editar y borrar tickets.
-La hice para repasar Spring Boot y PostgreSQL.
+Hecha para repasar Spring Boot y PostgreSQL.
 
 ## Tecnologías
 - Java 21 y Spring Boot 4
@@ -63,5 +63,4 @@ La API queda en `http://localhost:8080`.
 ```
 Prueban el servicio con un repositorio simulado, sin necesidad de base de datos.
 
-## Mejoras pendientes
-DTOs, paginación y migraciones con Flyway.
+Adrián Pérez Sandoval
