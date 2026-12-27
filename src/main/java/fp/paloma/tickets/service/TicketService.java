@@ -41,7 +41,7 @@ public class TicketService {
 
     public List<Ticket> listar(Estado estado) {
         List<Ticket> lista;
-        if (estado == null){
+        if (estado == null) {
             lista = repository.findAll();
         } else {
             lista = repository.findByEstado(estado);
