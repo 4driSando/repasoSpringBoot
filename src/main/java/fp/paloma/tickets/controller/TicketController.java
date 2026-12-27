@@ -20,11 +20,6 @@ public class TicketController {
         this.ticketService = ticketService;
     }
 
-    @GetMapping
-    public List<Ticket> listar() {
-        return ticketService.listar();
-    }
-
     @PostMapping
     public Ticket crear(@RequestBody @Valid Ticket ticket) {
         return ticketService.crear(ticket);
@@ -45,6 +40,7 @@ public class TicketController {
         return ticketService.editar(id, datos);
     }
 
+    @GetMapping
     public List<Ticket> listar(@RequestParam(required = false) Estado estado) {
         return ticketService.listar(estado);
     }

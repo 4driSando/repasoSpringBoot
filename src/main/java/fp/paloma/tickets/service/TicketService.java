@@ -19,10 +19,6 @@ public class TicketService {
         this.repository = repository;
     }
 
-    public List<Ticket> listar() {
-        return repository.findAll();
-    }
-
     public Ticket crear(Ticket ticket) {
         return repository.save(ticket);
     }
@@ -48,7 +44,7 @@ public class TicketService {
         if (estado == null){
             lista = repository.findAll();
         } else {
-            lista = repository.findbyEstado(estado);
+            lista = repository.findByEstado(estado);
         }
 
         return lista;
